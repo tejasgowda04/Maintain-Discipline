@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Daily Code 🔥</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Georgia,serif;color:#fff;min-height:100vh;background:linear-gradient(135deg,#0f0c29,#302b63,#24243e)}
+#wrap{max-width:480px;margin:0 auto;padding-bottom:60px}
+
+/* SETUP */
+#setup{padding:28px 16px}
+.fire{text-align:center;font-size:48px;margin-bottom:10px}
+.s-title{text-align:center;font-size:22px;font-weight:bold;background:linear-gradient(90deg,#f9a8d4,#a78bfa,#67e8f9);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:8px}
+.s-sub{text-align:center;color:#9ca3af;font-size:13px;margin-bottom:24px}
+.box{background:rgba(255,255,255,0.06);border-radius:16px;padding:18px;margin-bottom:16px}
+.blbl{font-size:10px;letter-spacing:3px;color:#3ecf8e;text-transform:uppercase;display:block;margin-bottom:14px}
+.step{display:flex;gap:12px;margin-bottom:11px}
+.snum{width:26px;height:26px;min-width:26px;border-radius:50%;background:#3ecf8e;color:#000;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:bold}
+.stxt{font-size:13px;color:#cbd5e1;line-height:1.6;padding-top:3px}
+.stxt b{color:#fff}
+.code-block{background:rgba(0,0,0,0.4);border:1px solid rgba(62,207,142,0.3);border-radius:10px;padding:12px;margin-top:10px;font-family:monospace;font-size:11px;color:#3ecf8e;white-space:pre-wrap;word-break:break-all;line-height:1.7}
+.field-lbl{font-size:11px;color:#9ca3af;margin-bottom:5px}
+.field{width:100%;padding:12px 14px;border-radius:10px;background:rgba(255,255,255,0.08);border:1.5px solid rgba(62,207,142,0.4);color:#fff;font-size:13px;font-family:monospace;margin-bottom:12px}
+.field::placeholder{color:#4b5563}
+#sbErr{color:#f87171;font-size:12px;margin-top:6px;display:none}
+#btnGo{width:100%;padding:15px;margin-top:6px;background:linear-gradient(135deg,#3ecf8e,#10b981);border:none;border-radius:12px;color:#000;font-size:15px;font-weight:bold;font-family:Georgia,serif;cursor:pointer;letter-spacing:1px}
+#btnGo:disabled{opacity:.5;cursor:not-allowed}
+.s-foot{text-align:center;color:#6b7280;font-size:11px;margin-top:10px}
+
+/* MAIN */
+#main{display:none}
+.hdr{text-align:center;padding:22px 16px 0}
+.live{display:flex;align-items:center;justify-content:center;gap:7px;margin-bottom:4px}
+#dot{width:8px;height:8px;border-radius:50%;background:#3ecf8e;box-shadow:0 0 6px #3ecf8e;transition:all .3s}
+#dotLbl{font-size:10px;color:#3ecf8e;letter-spacing:2px;transition:color .3s}
+.hdr-h1{font-size:24px;font-weight:bold;background:linear-gradient(90deg,#f9a8d4,#a78bfa,#67e8f9);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin:2px 0}
+#hdDate{color:#9ca3af;font-size:12px}
+
+/* TABS */
+.tabs{display:flex;margin:16px 16px 0;border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,0.1)}
+.tab{flex:1;padding:11px 4px;border:none;background:rgba(255,255,255,0.04);color:#9ca3af;font-family:Georgia,serif;font-size:11px;font-weight:bold;text-transform:uppercase;letter-spacing:.5px;cursor:pointer;transition:all .2s}
+.tab.on{background:linear-gradient(135deg,#3ecf8e,#10b981);color:#000}
+
+/* PANES */
+.pane{padding:16px;display:none}
+.pane.on{display:block}
+
+/* RING */
+.ring-card{display:flex;align-items:center;justify-content:center;gap:28px;background:rgba(255,255,255,0.05);border-radius:18px;padding:16px 12px;margin-bottom:18px}
+.ring-wrap{position:relative;width:86px;height:86px;flex-shrink:0}
+.ring-wrap svg{transform:rotate(-90deg)}
+#arc{stroke-dasharray:226.2;stroke-dashoffset:226.2;transition:stroke-dashoffset .5s,stroke .3s}
+#rPct{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:19px;font-weight:bold}
+.stats{display:flex;flex-direction:column;gap:9px}
+.si{display:flex;align-items:center;gap:6px;font-size:11px;color:#9ca3af}
+.si b{font-style:normal;font-size:13px}
+
+/* HABITS */
+.cgrp{margin-bottom:16px}
+.chd{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.cbar{height:3px;width:16px;border-radius:4px}
+.cnm{font-size:10px;letter-spacing:3px;text-transform:uppercase;font-weight:bold}
+.hrow{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:13px;margin-bottom:7px;border:1.5px solid rgba(255,255,255,0.07);background:rgba(255,255,255,0.04);cursor:pointer;user-select:none;-webkit-user-select:none;transition:all .2s}
+.hchk{width:24px;height:24px;min-width:24px;border-radius:7px;border:2px solid rgba(255,255,255,0.2);display:flex;align-items:center;justify-content:center;font-size:14px;transition:all .2s}
+.hemo{font-size:18px;min-width:24px}
+.hnm{font-size:14px;color:#f1f5f9;transition:all .2s}
+.htm{font-size:10px;margin-top:2px}
+.motiv{text-align:center;padding:14px;background:rgba(255,255,255,0.04);border-radius:14px;color:#9ca3af;font-size:13px;font-style:italic;margin-top:8px}
+
+/* PROGRESS */
+.sgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px}
+.scard{background:rgba(255,255,255,0.05);border-radius:14px;padding:14px 12px;border:1px solid rgba(255,255,255,0.08)}
+.scard .ico{font-size:22px;margin-bottom:6px}
+.scard .lbl{font-size:11px;color:#9ca3af;margin-bottom:3px}
+.scard .val{font-size:20px;font-weight:bold}
+.chart-box{background:rgba(255,255,255,0.05);border-radius:16px;padding:18px 14px;margin-bottom:16px}
+#bars{display:flex;align-items:flex-end;justify-content:space-between;gap:6px;height:100px;margin-top:14px}
+.bcol{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px}
+.bcnt{font-size:10px;min-height:14px}
+.bbar{width:100%;border-radius:6px;transition:height .4s}
+.bday{font-size:10px}
+.bkbox{background:rgba(255,255,255,0.05);border-radius:16px;padding:18px 14px}
+.bkrow{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.bklbl{font-size:12px;color:#9ca3af;margin-bottom:3px}
+.bkbg{height:5px;border-radius:4px;background:rgba(255,255,255,0.08);overflow:hidden}
+.bkfg{height:100%;border-radius:4px;width:0%;transition:width .5s}
+
+/* SETTINGS */
+.ibox{background:rgba(255,255,255,0.05);border-radius:16px;padding:18px;margin-bottom:14px}
+.ilbl{font-size:11px;color:#9ca3af;margin-bottom:4px}
+.ival{font-size:12px;color:#e2e8f0;font-family:monospace;background:rgba(255,255,255,0.07);padding:8px 10px;border-radius:8px;word-break:break-all;margin-bottom:12px}
+.srow{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid rgba(255,255,255,0.06)}
+.srow span:first-child{font-size:13px;color:#9ca3af}
+.srow span:last-child{font-size:14px;font-weight:bold}
+#btnDisc{width:100%;padding:14px;background:rgba(239,68,68,0.12);border:1.5px solid #ef4444;border-radius:12px;color:#f87171;font-size:14px;font-weight:bold;font-family:Georgia,serif;cursor:pointer}
+.discfoot{text-align:center;color:#6b7280;font-size:11px;margin-top:8px}
+
+/* TOAST */
+#toast{position:fixed;top:14px;left:50%;transform:translateX(-50%);background:#0d1117;border:1px solid #3ecf8e;border-radius:10px;padding:10px 20px;font-size:13px;z-index:999;pointer-events:none;display:none;white-space:nowrap;box-shadow:0 4px 20px rgba(0,0,0,.6)}
+</style>
+</head>
+<body>
+<div id="wrap">
+
+<div id="toast"></div>
+
+<!-- ══════ SETUP ══════ -->
+<div id="setup">
+  <div class="fire">🟢</div>
+  <div class="s-title">Connect Supabase</div>
+  <div class="s-sub">PostgreSQL · Free forever · Real-time sync · Works everywhere</div>
+
+  <!-- Step 1: Create table -->
+  <div class="box">
+    <span class="blbl">Step 1 — Create Table in Supabase</span>
+    <div class="step"><div class="snum">1</div><div class="stxt">Go to <b>supabase.com</b> → sign in → open your project</div></div>
+    <div class="step"><div class="snum">2</div><div class="stxt">Click <b>SQL Editor</b> in the left sidebar</div></div>
+    <div class="step"><div class="snum">3</div><div class="stxt">Paste this SQL and click <b>Run</b> ▶</div></div>
+    <div class="code-block">CREATE TABLE IF NOT EXISTS habit_data (
+  user_id TEXT PRIMARY KEY,
+  checked JSONB DEFAULT '{}',
+  hist    JSONB DEFAULT '{}',
+  updated_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+ALTER TABLE habit_data ENABLE ROW LEVEL SECURITY;
+
+CREATE POLICY "public_access" ON habit_data
+  FOR ALL USING (true) WITH CHECK (true);</div>
+  </div>
+
+  <!-- Step 2: Get keys -->
+  <div class="box">
+    <span class="blbl">Step 2 — Get Your Keys</span>
+    <div class="step"><div class="snum">1</div><div class="stxt">Left sidebar → <b>Project Settings → API</b></div></div>
+    <div class="step"><div class="snum">2</div><div class="stxt">Copy <b>Project URL</b> (looks like https://xxx.supabase.co)</div></div>
+    <div class="step"><div class="snum">3</div><div class="stxt">Copy <b>anon / public</b> key from the same page</div></div>
+  </div>
+
+  <!-- Step 3: Enter keys -->
+  <div class="box">
+    <span class="blbl">Step 3 — Enter Your Keys</span>
+    <div class="field-lbl">Supabase Project URL</div>
+    <input class="field" id="sbUrl" type="url" placeholder="https://xxxxxxxxxxxx.supabase.co">
+    <div class="field-lbl">Supabase Anon Key</div>
+    <input class="field" id="sbKey" type="text" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...">
+    <div id="sbErr">❌ Connection failed. Check your URL and anon key.</div>
+    <button id="btnGo">🟢 Connect &amp; Start Tracking</button>
+  </div>
+  <div class="s-foot">Supabase free tier: 500MB storage · Unlimited reads · No credit card needed</div>
+</div>
+
+<!-- ══════ MAIN ══════ -->
+<div id="main">
+  <div class="hdr">
+    <div class="live"><div id="dot"></div><span id="dotLbl">SUPABASE LIVE</span></div>
+    <div class="hdr-h1">MY DAILY CODE</div>
+    <div id="hdDate"></div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab on" onclick="goTab('today',this)">✅ Today</button>
+    <button class="tab" onclick="goTab('progress',this)">📊 Progress</button>
+    <button class="tab" onclick="goTab('settings',this)">⚙️ Settings</button>
+  </div>
+
+  <!-- TODAY -->
+  <div id="pane-today" class="pane on">
+    <div class="ring-card">
+      <div class="ring-wrap">
+        <svg width="86" height="86" viewBox="0 0 86 86">
+          <circle cx="43" cy="43" r="36" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="7"/>
+          <circle id="arc" cx="43" cy="43" r="36" fill="none" stroke="#3ecf8e" stroke-width="7" stroke-linecap="round"/>
+        </svg>
+        <div id="rPct" style="color:#fff">0%</div>
+      </div>
+      <div class="stats">
+        <div class="si">✅ Done: <b id="sDone" style="color:#4ade80">0/15</b></div>
+        <div class="si">🔥 Streak: <b id="sStreak" style="color:#fb923c">0 days</b></div>
+        <div class="si">⏳ Left: <b id="sLeft" style="color:#a78bfa">15</b></div>
+      </div>
+    </div>
+    <div id="hlist"></div>
+    <div id="motiv" class="motiv"></div>
+  </div>
+
+  <!-- PROGRESS -->
+  <div id="pane-progress" class="pane">
+    <div class="sgrid">
+      <div class="scard"><div class="ico">🔥</div><div class="lbl">Streak</div><div class="val" id="pStr" style="color:#fb923c">0 days</div></div>
+      <div class="scard"><div class="ico">🏆</div><div class="lbl">Perfect Days</div><div class="val" id="pPrf" style="color:#FFD700">0</div></div>
+      <div class="scard"><div class="ico">📅</div><div class="lbl">Days Tracked</div><div class="val" id="pTot" style="color:#67e8f9">0</div></div>
+      <div class="scard"><div class="ico">⭐</div><div class="lbl">Avg / Day</div><div class="val" id="pAvg" style="color:#3ecf8e">0/15</div></div>
+    </div>
+    <div class="chart-box">
+      <span class="blbl">Last 7 Days</span>
+      <div id="bars"></div>
+    </div>
+    <div class="bkbox">
+      <span class="blbl">Today's Breakdown</span>
+      <div id="breakdown"></div>
+    </div>
+  </div>
+
+  <!-- SETTINGS -->
+  <div id="pane-settings" class="pane">
+    <div class="ibox">
+      <span class="blbl">Supabase Info</span>
+      <div class="ilbl">Project URL</div><div class="ival" id="iUrl"></div>
+      <div class="ilbl">Your User ID</div><div class="ival" id="iUid"></div>
+    </div>
+    <div class="ibox">
+      <span class="blbl">Stats Summary</span>
+      <div class="srow"><span>Total days tracked</span><span id="ss1">0</span></div>
+      <div class="srow"><span>Perfect days (15/15)</span><span id="ss2">0</span></div>
+      <div class="srow"><span>Current streak</span><span id="ss3">0 days</span></div>
+      <div class="srow"><span>Average per day</span><span id="ss4">0/15</span></div>
+    </div>
+    <button id="btnDisc">🔌 Disconnect Supabase</button>
+    <div class="discfoot">Your data stays safe in Supabase even after disconnecting</div>
+  </div>
+</div>
+
+<script>
+var HABITS=[
+  {id:1, time:"06:45",label:"Wake up before 7AM",       emoji:"🌅",cat:"morning"},
+  {id:2, time:"07:00",label:"Drink 1 glass of water",   emoji:"💧",cat:"morning"},
+  {id:3, time:"07:05",label:"10 mins body stretching",  emoji:"🧘",cat:"morning"},
+  {id:4, time:"07:15",label:"Fresh up",                 emoji:"🚿",cat:"morning"},
+  {id:5, time:"08:00",label:"Study",                    emoji:"📚",cat:"day"},
+  {id:6, time:"10:00",label:"Drink 2L water in college",emoji:"🫙",cat:"day"},
+  {id:7, time:"17:00",label:"Fresh up after college",   emoji:"✨",cat:"evening"},
+  {id:8, time:"17:15",label:"Drink a glass of water",   emoji:"💧",cat:"evening"},
+  {id:9, time:"17:30",label:"Workout for 1 hour",       emoji:"💪",cat:"evening"},
+  {id:10,time:"19:00",label:"Eat clean homemade food",  emoji:"🥗",cat:"evening"},
+  {id:11,time:"all",  label:"No junk food",             emoji:"🚫",cat:"discipline"},
+  {id:12,time:"all",  label:"No masturbation",          emoji:"🧠",cat:"discipline"},
+  {id:13,time:"all",  label:"Mobile < 5 hours",         emoji:"📵",cat:"discipline"},
+  {id:14,time:"21:00",label:"Small walk after dinner",  emoji:"🚶",cat:"night"},
+  {id:15,time:"23:00",label:"Sleep before 11PM",        emoji:"🌙",cat:"night"}
+];
+var CC={morning:"#FF8C00",day:"#2E7D32",evening:"#1565C0",discipline:"#880E4F",night:"#4527A0"};
+var CL={morning:"Morning",day:"College",evening:"Evening",discipline:"Discipline",night:"Night"};
+var ORDER=["morning","day","evening","discipline","night"];
+
+var SB_URL="", SB_KEY="", UID="", checked={}, hist={};
+
+function g(id){return document.getElementById(id);}
+function pad(n){return n<10?"0"+n:String(n);}
+function todayKey(){var d=new Date();return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());}
+function last7(){var r=[];for(var i=6;i>=0;i--){var d=new Date();d.setDate(d.getDate()-i);r.push(d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate()));}return r;}
+function dayName(k){var p=k.split("-");var d=new Date(+p[0],+p[1]-1,+p[2]);return["Sun","Mon","Tue","Wed","Thu","Fri","Sat"][d.getDay()];}
+
+var toastT;
+function toast(m,col){
+  var t=g("toast");t.textContent=m;t.style.borderColor=col||"#3ecf8e";t.style.display="block";
+  clearTimeout(toastT);toastT=setTimeout(function(){t.style.display="none";},2500);
+}
+function setSync(on){
+  g("dot").style.background=on?"#fb923c":"#3ecf8e";
+  g("dot").style.boxShadow="0 0 6px "+(on?"#fb923c":"#3ecf8e");
+  g("dotLbl").textContent=on?"SYNCING...":"SUPABASE LIVE";
+  g("dotLbl").style.color=on?"#fb923c":"#3ecf8e";
+}
+
+/* ── Supabase REST ── */
+function sbHeaders(){
+  return {"Content-Type":"application/json","apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY};
+}
+function sbRead(cb){
+  var url=SB_URL+"/rest/v1/habit_data?user_id=eq."+encodeURIComponent(UID)+"&select=*";
+  var x=new XMLHttpRequest();
+  x.open("GET",url);
+  var h=sbHeaders(); for(var k in h) x.setRequestHeader(k,h[k]);
+  x.onload=function(){
+    if(x.status===200){
+      try{
+        var rows=JSON.parse(x.responseText);
+        cb(null, rows.length>0?rows[0]:null);
+      }catch(e){cb(e,null);}
+    } else cb(new Error(x.status),null);
+  };
+  x.onerror=function(){cb(new Error("network"),null);};
+  x.send();
+}
+function sbWrite(cb){
+  var url=SB_URL+"/rest/v1/habit_data";
+  var x=new XMLHttpRequest();
+  x.open("POST",url);
+  var h=sbHeaders();
+  h["Prefer"]="resolution=merge-duplicates";
+  for(var k in h) x.setRequestHeader(k,h[k]);
+  x.onload=function(){if(cb)cb(x.status<300?null:new Error(x.status));};
+  x.onerror=function(){if(cb)cb(new Error("network"));};
+  x.send(JSON.stringify({
+    user_id:UID,
+    checked:checked,
+    hist:hist,
+    updated_at:new Date().toISOString()
+  }));
+}
+function sbPing(url,key,cb){
+  var x=new XMLHttpRequest();
+  x.open("GET",url+"/rest/v1/habit_data?limit=1");
+  x.setRequestHeader("apikey",key);
+  x.setRequestHeader("Authorization","Bearer "+key);
+  x.onload=function(){cb(x.status===200);};
+  x.onerror=function(){cb(false);};
+  setTimeout(function(){cb(false);},8000);
+  x.send();
+}
+
+/* ── Screens ── */
+function showSetup(){g("setup").style.display="block";g("main").style.display="none";}
+function showMain(){g("setup").style.display="none";g("main").style.display="block";}
+
+/* ── Connect ── */
+g("btnGo").onclick=function(){
+  var url=(g("sbUrl").value||"").trim().replace(/\/$/,"");
+  var key=(g("sbKey").value||"").trim();
+  if(!url||!key){g("sbErr").textContent="❌ Please enter both URL and anon key.";g("sbErr").style.display="block";return;}
+  g("btnGo").textContent="⏳ Connecting...";
+  g("btnGo").disabled=true;
+  g("sbErr").style.display="none";
+  sbPing(url,key,function(ok){
+    if(ok){
+      SB_URL=url; SB_KEY=key;
+      UID="user_"+Math.random().toString(36).slice(2,10);
+      localStorage.setItem("sb_cfg",JSON.stringify({url:SB_URL,key:SB_KEY,uid:UID}));
+      sbRead(function(e,row){
+        if(!e&&row){checked=row.checked||{};hist=row.hist||{};}
+        showMain();renderAll();
+      });
+    } else {
+      g("sbErr").textContent="❌ Connection failed. Check your URL and anon key.";
+      g("sbErr").style.display="block";
+      g("btnGo").textContent="🟢 Connect & Start Tracking";
+      g("btnGo").disabled=false;
+    }
+  });
+};
+
+/* ── Disconnect ── */
+g("btnDisc").onclick=function(){
+  if(!confirm("Disconnect? Your data stays safe in Supabase."))return;
+  localStorage.removeItem("sb_cfg");
+  SB_URL="";SB_KEY="";UID="";checked={};hist={};
+  showSetup();
+};
+
+/* ── Toggle ── */
+function tap(id){
+  checked[id]=!checked[id];
+  var n=0;for(var k in checked){if(checked[k])n++;}
+  hist[todayKey()]=n;
+  renderAll();
+  setSync(true);
+  sbWrite(function(e){
+    setSync(false);
+    if(e) toast("⚠️ Sync failed","#f87171");
+    else toast("✅ Saved to Supabase");
+  });
+}
+
+/* ── Tabs ── */
+function goTab(name,btn){
+  document.querySelectorAll(".tab").forEach(function(b){b.classList.remove("on");});
+  document.querySelectorAll(".pane").forEach(function(p){p.classList.remove("on");});
+  btn.classList.add("on");
+  g("pane-"+name).classList.add("on");
+}
+
+/* ── Streak ── */
+function calcStreak(){
+  var s=0,tk=todayKey();
+  for(var i=0;i<=90;i++){
+    var d=new Date();d.setDate(d.getDate()-i);
+    var k=d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+    if(hist[k]===HABITS.length)s++;
+    else if(k!==tk)break;
+  }
+  return s;
+}
+
+/* ── Render ── */
+function renderAll(){renderToday();renderProgress();renderSettings();}
+
+function renderToday(){
+  var done=0;for(var k in checked){if(checked[k])done++;}
+  var pct=Math.round(done/HABITS.length*100);
+  var C=2*Math.PI*36;
+  g("arc").style.strokeDashoffset=C*(1-pct/100);
+  g("arc").style.stroke=pct===100?"#FFD700":"#3ecf8e";
+  g("rPct").textContent=pct+"%";
+  g("rPct").style.color=pct===100?"#FFD700":"#fff";
+  g("sDone").textContent=done+"/"+HABITS.length;
+  g("sStreak").textContent=calcStreak()+" days";
+  g("sLeft").textContent=HABITS.length-done;
+
+  var grp={};
+  for(var i=0;i<HABITS.length;i++){var h=HABITS[i];if(!grp[h.cat])grp[h.cat]=[];grp[h.cat].push(h);}
+  var html="";
+  for(var o=0;o<ORDER.length;o++){
+    var cat=ORDER[o];if(!grp[cat])continue;
+    var col=CC[cat];
+    html+='<div class="cgrp"><div class="chd"><div class="cbar" style="background:'+col+'"></div><span class="cnm" style="color:'+col+'">'+CL[cat]+'</span></div>';
+    for(var j=0;j<grp[cat].length;j++){
+      var h=grp[cat][j],dn=!!checked[h.id];
+      html+='<div class="hrow" onclick="tap('+h.id+')" style="border-color:'+(dn?col:"rgba(255,255,255,0.07)")+';background:'+(dn?col+"22":"rgba(255,255,255,0.04)")+'">'+
+        '<div class="hchk" style="border-color:'+(dn?col:"rgba(255,255,255,0.2)")+';background:'+(dn?col:"transparent")+'">'+(dn?"✓":"")+'</div>'+
+        '<span class="hemo">'+h.emoji+'</span>'+
+        '<div style="flex:1">'+
+          '<div class="hnm" style="'+(dn?"color:rgba(255,255,255,0.4);text-decoration:line-through":"")+'">'+h.label+'</div>'+
+          (h.time!=="all"?'<div class="htm" style="color:'+col+'">⏰ '+h.time+'</div>':"")+
+        '</div></div>';
+    }
+    html+='</div>';
+  }
+  g("hlist").innerHTML=html;
+  g("motiv").textContent=pct===100?"🏆 Perfect day. You are a beast.":pct>=70?"💪 Strong day. Finish strong.":pct>=40?"⚡ Keep pushing. Don't stop now.":"🌅 Every habit is a vote for your future self.";
+}
+
+function renderProgress(){
+  var keys=Object.keys(hist),vals=[],i;
+  for(i=0;i<keys.length;i++)vals.push(hist[keys[i]]);
+  var total=keys.length,perfect=0,sum=0;
+  for(i=0;i<vals.length;i++){if(vals[i]===HABITS.length)perfect++;sum+=vals[i];}
+  var avg=total?Math.round(sum/total):0,str=calcStreak();
+  g("pStr").textContent=str+" days";g("pPrf").textContent=perfect;
+  g("pTot").textContent=total;g("pAvg").textContent=avg+"/15";
+
+  var days=last7(),tk=todayKey(),bh="";
+  for(i=0;i<days.length;i++){
+    var k=days[i],cnt=hist[k]||0,hh=Math.max(4,(cnt/HABITS.length)*90);
+    var isT=k===tk,isP=cnt===HABITS.length;
+    var bg=isP?"linear-gradient(180deg,#FFD700,#fb923c)":isT?"linear-gradient(180deg,#3ecf8e,#10b981)":cnt>0?"linear-gradient(180deg,#67e8f9,#1565C0)":"rgba(255,255,255,0.08)";
+    bh+='<div class="bcol"><div class="bcnt" style="color:'+(isP?"#FFD700":"#3ecf8e")+'">'+(cnt>0?cnt:"")+'</div>'+
+      '<div class="bbar" style="height:'+hh+'px;background:'+bg+'"></div>'+
+      '<div class="bday" style="color:'+(isT?"#3ecf8e":"#6b7280")+'">'+(isT?"Today":dayName(k))+'</div></div>';
+  }
+  g("bars").innerHTML=bh;
+
+  var bdh="";
+  for(i=0;i<HABITS.length;i++){
+    var h=HABITS[i],dn=!!checked[h.id];
+    bdh+='<div class="bkrow"><span style="font-size:15px;min-width:22px">'+h.emoji+'</span>'+
+      '<div style="flex:1"><div class="bklbl" style="color:'+(dn?"#4ade80":"#9ca3af")+'">'+h.label+'</div>'+
+      '<div class="bkbg"><div class="bkfg" style="width:'+(dn?"100%":"0%")+';background:'+(dn?CC[h.cat]:"transparent")+'"></div></div></div>'+
+      '<span style="font-size:13px">'+(dn?"✅":"⬜")+'</span></div>';
+  }
+  g("breakdown").innerHTML=bdh;
+}
+
+function renderSettings(){
+  var keys=Object.keys(hist),vals=[],i;
+  for(i=0;i<keys.length;i++)vals.push(hist[keys[i]]);
+  var total=keys.length,perfect=0,sum=0;
+  for(i=0;i<vals.length;i++){if(vals[i]===HABITS.length)perfect++;sum+=vals[i];}
+  var avg=total?Math.round(sum/total):0;
+  g("iUrl").textContent=SB_URL||"—";g("iUid").textContent=UID||"—";
+  g("ss1").textContent=total;g("ss2").textContent=perfect;
+  g("ss3").textContent=calcStreak()+" days";g("ss4").textContent=avg+"/15";
+}
+
+/* ── BOOT ── */
+(function(){
+  var now=new Date();
+  var DN=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+  var MN=["January","February","March","April","May","June","July","August","September","October","November","December"];
+  g("hdDate").textContent=DN[now.getDay()]+", "+now.getDate()+" "+MN[now.getMonth()];
+
+  var saved=localStorage.getItem("sb_cfg");
+  if(saved){
+    try{
+      var c=JSON.parse(saved);
+      SB_URL=c.url;SB_KEY=c.key;UID=c.uid;
+      sbRead(function(e,row){
+        if(!e&&row){checked=row.checked||{};hist=row.hist||{};}
+        showMain();renderAll();
+      });
+    }catch(e){showSetup();}
+  } else {
+    showSetup();
+  }
+})();
+</script>
+</body>
+</html>
